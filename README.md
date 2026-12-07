@@ -1,22 +1,25 @@
-<<<<<<< HEAD
-# Danish Khan — Personal Portfolio
+# Danish Khan
 
-Next.js App Router portfolio built with TypeScript, SCSS, GSAP, Lenis, Motion, Anime.js, and a dynamically loaded Three.js/GLSL ambient field.
+CS (AI & ML) student focused on **AI/ML systems**, **full-stack web engineering (Flask, JS)**, and **C++ DSA**. I enjoy turning ideas into practical, clean builds and learning through real-world problem-solving.
 
-## Run locally
+## What I Work On
 
-Install dependencies with `pnpm install`, then start the development server with `pnpm dev` and open `http://localhost:3000`.
+- **AI & Machine Learning:** Experimenting with ML workflows, model evaluation, and applied AI features.
+- **Full-Stack Web Development:** Building responsive web apps and backend APIs using Python Flask, HTML, CSS, JavaScript, and modern web tooling.
+- **Data Structures & Algorithms (C++):** Practicing algorithmic problem-solving, optimization, and clean code habits.
+- **Hackathons & Rapid Prototyping:** Collaborating with teammates to ideate, build, and ship working prototypes under tight timelines.
 
-Set `NEXT_PUBLIC_SITE_URL` to the deployed site URL before publishing so metadata, structured data, `robots.txt`, and `sitemap.xml` use the correct canonical host. The site defaults to localhost during development.
+## Open to Connecting & Collaborating
 
-## Deploy to Vercel
+Always happy to chat with fellow developers, students, and builders—whether you want to:
+- Brainstorm hackathon ideas or team up on a build
+- Discuss AI/ML, full-stack architecture, or C++ problem-solving
+- Share feedback, resources, or interesting tech rabbit holes
 
-From this project directory, run `npx vercel` and follow the prompts to sign in and create/link the Vercel project. This creates a preview deployment. When you are ready to publish it as the production deployment, run `npx vercel --prod`. Set `NEXT_PUBLIC_SITE_URL` in the Vercel project settings to the stable production URL, then redeploy so metadata and sitemap URLs use that host.
+Feel free to explore my repositories on [Danish786687](https://github.com/Danish786687), open an issue or discussion, and say hi!
 
-## Assets
+## Local Development
 
-The selected portrait and two supporting photos are in `public/images/`. Replace or remove them there if you want different photos.
-=======
-# My-Portfolio
-Developer portfolio of Danish Khan, a CS (AI &amp; ML) student focused on AI/ML systems, full-stack web engineering (Flask, JS), and C++ DSA. Open to collaborating on interesting builds, hackathons, and tech discussions—feel free to connect, explore my work, and share ideas!
->>>>>>> 510c3d70f1b5a612bdf1dbdb0215352c7e06949c
+```bash
+pnpm install
+pnpm dev
