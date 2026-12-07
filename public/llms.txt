@@ -1,0 +1,35 @@
+# Danish Khan
+
+> Danish Khan is a second-year B.Tech Computer Science & Engineering student specializing in AI & ML at IMS Engineering College, Ghaziabad (AKTU). He is a student builder exploring software engineering, full-stack web development, C++ problem solving, and AI/ML.
+
+## About
+- Expected graduation: 2029
+- Section: CSEAIML1
+- Academic record: Class 10 94.8%; Class 12 92.4%; Semester 1 SGPA 9.41; Semester 2 SGPA 9.14; first-year CGPA 9.28.
+- Student Coordinator, mArvIn Club (IMSEC)
+- Active member, Qubitz Tech Club (IMSEC)
+
+## Focus
+- C++ programming, data structures, algorithms, and problem solving
+- Python, Flask, HTML, CSS, JavaScript, and full-stack fundamentals
+- AI/ML fundamentals and Generative AI exploration
+- MERN stack exploration, SOLID principles, and LLD/HLD study
+
+## Learning
+- Cisco Networking Academy Python Essentials 1 certification (August 2026).
+- AICTE-EduSkills Google AI-ML Virtual Internship modules completed.
+- Google Cloud Generative AI workshop enrollment through SmartBridge.
+- Google Skills Prompt Design modules completed.
+
+## Projects
+- AgrinovaX: agricultural waste-to-wealth initiative exploring crop waste conversion into value-added industrial products.
+- Civic Grievance Portal: Flask application with role-based admin authentication and grievance triage workflows.
+- Library Management System: Flask academic mini-project focused on CRUD workflows and organized records.
+- NAXORA-CAMPUS: role-based smart campus portal prototype from an IMSEC Institute Level Hackathon.
+- KarmYogAI: competency-gap and automated MCQ platform concept integrated with iGOT Karmayogi, developed for the Internal Smart India Hackathon / SIH 2026 context.
+- C++ DSA practice: https://github.com/Danish786687/cpp-code
+
+## Links
+- GitHub: https://github.com/Danish786687
+- LinkedIn: https://www.linkedin.com/in/danish-khan-77b089399/
+- Contact: mailto:myselfdanish12@gmail.com
