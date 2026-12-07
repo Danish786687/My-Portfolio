@@ -54,32 +54,39 @@ export default function Home() {
         <div className="hero-grid" />
         <AmbientField />
         <div className="hero-copy">
-          <div className="eyebrow hero-eyebrow"><span className="status-dot" /> IMSEC · CSE / AI & ML · CLASS OF 2029</div>
+          <div className="eyebrow hero-eyebrow"><span className="status-dot" /> ENGINEERING · PRODUCT · COMMUNITY</div>
           <HeroTitle />
-          <p className="hero-intro">I’m Danish Khan — a student builder exploring the space between <span>software engineering</span>, <span>full-stack development</span>, and <span>intelligent systems</span>.</p>
+          <p className="hero-intro">A second-year CSE (AI & ML) student at IMSEC. I turn curiosity into <span>useful software</span>, explore hard problems, and build alongside people who care.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
             <a className="text-link" href="mailto:myselfdanish12@gmail.com">Let’s connect <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="hero-bottomline"><span>LEARNING. BUILDING. EXPERIMENTING.</span><span>GHAZIABAD, INDIA</span></div>
+          <div className="hero-bottomline"><span>STUDENT BUILDER · HACKATHON PROBLEM-SOLVER</span><span>GHAZIABAD, INDIA</span></div>
         </div>
         <div className="hero-portrait-wrap" data-reveal>
           <div className="portrait-orbit orbit-one" /><div className="portrait-orbit orbit-two" />
           <div className="hero-portrait-frame">
             <Image src="/images/danish-khan-portrait.jpeg" alt="Danish Khan, Computer Science and Engineering student" fill priority sizes="(max-width: 760px) 76vw, 36vw" className="hero-portrait" />
             <div className="portrait-shade" />
-            <div className="portrait-caption"><span>01 / HUMAN</span><span>DENIZEN OF TOMORROW</span></div>
+            <div className="portrait-caption"><span>01 / DANISH KHAN</span><span>BUILDING WITH INTENT</span></div>
           </div>
-          <div className="portrait-note"><span className="note-rule" /> Building a point of view, one project at a time.</div>
+          <div className="portrait-note"><span className="note-rule" /> Learning by building, one project at a time.</div>
         </div>
         <a className="scroll-cue" href="#craft"><span className="scroll-line" /> SCROLL TO EXPLORE</a>
         <span className="hero-index">DK / 2026</span>
       </section>
 
+      <section className="career-highlights section-shell" aria-label="Portfolio highlights">
+        <div><strong>02</strong><span>YEAR B.TECH · CSE / AI & ML</span></div>
+        <div><strong>06</strong><span>PROJECTS & PRACTICE BUILDS</span></div>
+        <div><strong>02</strong><span>TECH CLUB COMMUNITIES</span></div>
+        <a href="#work" aria-label="Explore project highlights">EXPLORE THE WORK <span aria-hidden="true">↘</span></a>
+      </section>
+
       <section className="manifesto section-shell" id="craft">
-        <div className="section-kicker" data-reveal><span>01 — CRAFT</span><span>AN ENGINEER IN PROGRESS</span></div>
+        <div className="section-kicker" data-reveal><span>01 — POINT OF VIEW</span><span>AN ENGINEER IN PROGRESS</span></div>
         <div className="manifesto-layout">
-          <h2 className="manifesto-title" data-reveal>THE FUTURE IS<br /><em>BUILT,</em> THEN TAUGHT.</h2>
+          <h2 className="manifesto-title" data-reveal>Curiosity first.<br /><em>Then make</em> it real.</h2>
           <div className="manifesto-copy" data-reveal>
             <span className="micro-label">A NOTE ON HOW I BUILD</span>
             <p>Curiosity becomes useful when you make something with it. I’m learning the fundamentals, testing ideas in code, and looking for the human problem behind every system.</p>

@@ -48,7 +48,7 @@ export default function AmbientField() {
               float b=glow(p, vec2(-0.32,-0.18)-drift, 0.16);
               float ring=abs(length(p-vec2(0.02,0.05))-0.31);
               float halo=exp(-ring*34.0)*0.18;
-              vec3 color=vec3(0.07,0.56,0.72)*a+vec3(0.10,0.20,0.42)*b+vec3(0.22,0.76,0.92)*halo;
+              vec3 color=vec3(0.62,0.28,0.18)*a+vec3(0.34,0.16,0.12)*b+vec3(0.88,0.48,0.31)*halo;
               float alpha=clamp(a*0.20+b*0.12+halo*0.5,0.0,0.22);
               gl_FragColor=vec4(color,alpha);
             }

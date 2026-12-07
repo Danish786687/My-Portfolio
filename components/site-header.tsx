@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 const links = [
-  ["Craft", "#craft"], ["About", "#about"], ["Work", "#work"], ["Toolkit", "#skills"], ["Community", "#community"],
+  ["Work", "#work"], ["About", "#about"], ["Community", "#community"], ["Learning", "#learning"],
 ];
 
 export default function SiteHeader() {
@@ -13,7 +13,7 @@ export default function SiteHeader() {
   return (
     <>
       <header className="site-header">
-        <a className="site-name" href="#home" aria-label="Danish Khan, home"><span>DANISH KHAN</span><small>PORTFOLIO / 2026</small></a>
+        <a className="site-name" href="#home" aria-label="Danish Khan, home"><span>Danish Khan</span><small>BUILDER IN PROGRESS</small></a>
         <nav className="desktop-nav" aria-label="Main navigation">{links.map(([name, href]) => <a key={name} href={href}>{name}</a>)}</nav>
         <a className="header-contact" href="mailto:myselfdanish12@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
         <button className={`menu-toggle ${open ? "is-open" : ""}`} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation" : "Open navigation"}><span /><span /></button>

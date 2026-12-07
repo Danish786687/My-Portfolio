@@ -25,8 +25,7 @@ export default function HeroTitle() {
   }, []);
 
   return <h1 id="hero-title" className="hero-title" ref={ref}>
-    <span className="title-line"><span data-title-line>THE FUTURE IS</span></span>
-    <span className="title-line title-line-accent"><span data-title-line>BUILT,</span></span>
-    <span className="title-line"><span data-title-line>THEN TAUGHT<span className="title-period">.</span></span></span>
+    <span className="title-line"><span data-title-line>Danish</span></span>
+    <span className="title-line title-line-accent"><span data-title-line>Khan<span className="title-period">.</span></span></span>
   </h1>;
 }
