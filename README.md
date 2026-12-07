@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Danish Khan — Personal Portfolio
 
 Next.js App Router portfolio built with TypeScript, SCSS, GSAP, Lenis, Motion, Anime.js, and a dynamically loaded Three.js/GLSL ambient field.
@@ -15,3 +16,7 @@ From this project directory, run `npx vercel` and follow the prompts to sign in 
 ## Assets
 
 The selected portrait and two supporting photos are in `public/images/`. Replace or remove them there if you want different photos.
+=======
+# My-Portfolio
+Developer portfolio of Danish Khan, a CS (AI &amp; ML) student focused on AI/ML systems, full-stack web engineering (Flask, JS), and C++ DSA. Open to collaborating on interesting builds, hackathons, and tech discussions—feel free to connect, explore my work, and share ideas!
+>>>>>>> 510c3d70f1b5a612bdf1dbdb0215352c7e06949c
