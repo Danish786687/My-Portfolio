@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import MotionToggle from "@/components/motion-toggle";
 
 const links = [
   ["Work", "#work"], ["About", "#about"], ["Community", "#community"], ["Learning", "#learning"],
@@ -13,6 +14,7 @@ export default function SiteHeader() {
   return (
     <>
       <header className="site-header">
+        <MotionToggle />
         <a className="site-name" href="#home" aria-label="Danish Khan, home"><span>Danish Khan</span><small>BUILDER IN PROGRESS</small></a>
         <nav className="desktop-nav" aria-label="Main navigation">{links.map(([name, href]) => <a key={name} href={href}>{name}</a>)}</nav>
         <a className="header-contact" href="mailto:myselfdanish12@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>

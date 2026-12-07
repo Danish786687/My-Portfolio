@@ -1,15 +1,18 @@
 import Image from "next/image";
 import AmbientField from "@/components/ambient-field";
 import HeroTitle from "@/components/hero-title";
+import PerspectiveSwitcher from "@/components/perspective-switcher";
+import ProjectGallery, { type PortfolioProject } from "@/components/project-gallery";
+import SkillAccordion from "@/components/skill-accordion";
 import { getSiteUrl } from "@/lib/site-url";
 
-const projects = [
-  { number: "01", name: "Civic Grievance Portal", kind: "FULL-STACK · FLASK", description: "A structured way to organize civic grievances, with role-based admin access and triage workflows.", stack: ["Python", "Flask", "HTML / CSS", "JavaScript"], mark: "CIVIC" },
-  { number: "02", name: "NAXORA-CAMPUS", kind: "HACKATHON PROTOTYPE", description: "A role-based smart campus portal concept, prototyped with a team at the IMSEC Institute Level Hackathon.", stack: ["Product thinking", "Role-based UX", "Team build"], mark: "CAMPUS" },
-  { number: "03", name: "KarmYogAI", kind: "SIH 2026 · LEARNING CONCEPT", description: "A concept for competency-gap discovery and automated MCQ workflows, integrated with iGOT Karmayogi.", stack: ["AI-assisted learning", "Assessment", "iGOT Karmayogi"], mark: "LEARN" },
-  { number: "04", name: "AgrinovaX", kind: "SUSTAINABILITY · CONCEPT", description: "An agricultural waste-to-wealth initiative exploring how crop waste could become value-added industrial products.", stack: ["Sustainability", "Agriculture", "Innovation"], mark: "RE:SOURCE" },
-  { number: "05", name: "Library Management System", kind: "ACADEMIC MINI-PROJECT", description: "A Flask mini-project for practicing CRUD workflows, library records, and structured data handling.", stack: ["Python", "Flask", "CRUD"], mark: "INDEX" },
-  { number: "06", name: "C++ DSA Practice", kind: "ALGORITHMS · CONTINUOUS PRACTICE", description: "A growing collection of C++ exercises in programming fundamentals, data structures, algorithms, and problem solving.", stack: ["C++", "Data structures", "Algorithms"], mark: "O(N)" , link: "https://github.com/Danish786687/cpp-code", linkLabel: "Explore the code" },
+const projects: PortfolioProject[] = [
+  { number: "01", name: "Civic Grievance Portal", kind: "FULL-STACK · FLASK", description: "A structured way to organize civic grievances, with role-based admin access and triage workflows.", stack: ["Python", "Flask", "HTML / CSS", "JavaScript"], mark: "CIVIC", category: "product" },
+  { number: "02", name: "NAXORA-CAMPUS", kind: "HACKATHON PROTOTYPE", description: "A role-based smart campus portal concept, prototyped with a team at the IMSEC Institute Level Hackathon.", stack: ["Product thinking", "Role-based UX", "Team build"], mark: "CAMPUS", category: "hackathon" },
+  { number: "03", name: "KarmYogAI", kind: "SIH 2026 · LEARNING CONCEPT", description: "A concept for competency-gap discovery and automated MCQ workflows, integrated with iGOT Karmayogi.", stack: ["AI-assisted learning", "Assessment", "iGOT Karmayogi"], mark: "LEARN", category: "hackathon" },
+  { number: "04", name: "AgrinovaX", kind: "SUSTAINABILITY · CONCEPT", description: "An agricultural waste-to-wealth initiative exploring how crop waste could become value-added industrial products.", stack: ["Sustainability", "Agriculture", "Innovation"], mark: "RE:SOURCE", category: "product" },
+  { number: "05", name: "Library Management System", kind: "ACADEMIC MINI-PROJECT", description: "A Flask mini-project for practicing CRUD workflows, library records, and structured data handling.", stack: ["Python", "Flask", "CRUD"], mark: "INDEX", category: "practice" },
+  { number: "06", name: "C++ DSA Practice", kind: "ALGORITHMS · CONTINUOUS PRACTICE", description: "A growing collection of C++ exercises in programming fundamentals, data structures, algorithms, and problem solving.", stack: ["C++", "Data structures", "Algorithms"], mark: "O(N)", category: "practice", link: "https://github.com/Danish786687/cpp-code", linkLabel: "Explore the code" },
 ];
 
 const skills = [
@@ -94,11 +97,7 @@ export default function Home() {
             <a className="arrow-link" href="#about">A little more about me <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-        <div className="principles" data-reveal>
-          <div><span>01</span><strong>Learn by making</strong><small>Small experiments. Real feedback.</small></div>
-          <div><span>02</span><strong>Think in systems</strong><small>Understand the flow, not just the screen.</small></div>
-          <div><span>03</span><strong>Build with people</strong><small>Better questions start together.</small></div>
-        </div>
+        <div data-reveal><PerspectiveSwitcher /></div>
       </section>
 
       <section className="about section-shell" id="about">
@@ -114,24 +113,14 @@ export default function Home() {
       <section className="work section-shell" id="work">
         <div className="section-kicker" data-reveal><span>03 — SIGNAL</span><span>SELECTED PROJECTS · PROTOTYPES · PRACTICE</span></div>
         <div className="work-heading" data-reveal><h2>Ideas, made<br /><em>tangible.</em></h2><p>Some are prototypes. Some are learning projects. Every one is a reason to keep building.</p></div>
-        <div className="project-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.number} data-reveal>
-              <div className={`project-art art-${project.number}`}><span className="project-art-index">{project.number} / DK</span><span className="project-art-mark">{project.mark}</span><span className="art-cross cross-a">+</span><span className="art-cross cross-b">+</span><div className="art-lines" /></div>
-              <div className="project-meta"><span>{project.kind}</span><span>{project.number}</span></div>
-              <h3>{project.name}</h3><p>{project.description}</p>
-              <div className="project-stack">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              {project.link && <a className="arrow-link project-link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <span aria-hidden="true">↗</span></a>}
-            </article>
-          ))}
-        </div>
+        <ProjectGallery projects={projects} />
         <div className="github-callout" data-reveal><span className="micro-label">CODE IN THE OPEN</span><p>A work in progress, shared as it grows.</p><a className="button button-outline" href="https://github.com/Danish786687" target="_blank" rel="noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a></div>
       </section>
 
       <section className="skills section-shell" id="skills">
         <div className="section-kicker" data-reveal><span>04 — TOOLKIT</span><span>CAPABILITIES / CURIOSITIES</span></div>
         <div className="skills-heading" data-reveal><h2>Tools for the<br /><em>next question.</em></h2><p>Skills are a snapshot, not a scoreboard. Here’s what I work with—and what I’m actively learning.</p></div>
-        <div className="skill-list">{skills.map((skill, index) => <div className="skill-row" key={skill.title} data-reveal><span className="skill-number">0{index + 1}</span><h3>{skill.title}</h3><p>{skill.items}</p><span className="skill-arrow">↗</span></div>)}</div>
+        <SkillAccordion skills={skills} />
       </section>
 
       <section className="scale section-shell" id="community">

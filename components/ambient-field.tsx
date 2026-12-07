@@ -56,20 +56,34 @@ export default function AmbientField() {
         });
         const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
         scene.add(plane);
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const motionEnabled = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches && document.documentElement.dataset.motion !== "off";
         let lastFrame = 0;
         const render = (timestamp: number) => {
           if (!active || !renderer) return;
+          if (!motionEnabled()) {
+            frame = 0;
+            material.uniforms.uTime.value = 0;
+            renderer.render(scene, camera);
+            return;
+          }
           frame = requestAnimationFrame(render);
-          if (!reduced && timestamp - lastFrame < 33) return;
+          if (timestamp - lastFrame < 33) return;
           lastFrame = timestamp;
-          material.uniforms.uTime.value = reduced ? 0 : timestamp * 0.0003;
+          material.uniforms.uTime.value = timestamp * 0.0003;
           renderer.render(scene, camera);
-          if (reduced) cancelAnimationFrame(frame);
+        };
+        const startAnimation = () => {
+          if (active && motionEnabled() && document.visibilityState === "visible" && host.getBoundingClientRect().bottom > 0 && !frame) frame = requestAnimationFrame(render);
+        };
+        const stopAnimation = () => {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          material.uniforms.uTime.value = 0;
+          renderer?.render(scene, camera);
         };
         observer = new IntersectionObserver(([entry]) => {
-          if (entry.isIntersecting && document.visibilityState === "visible" && !frame) frame = requestAnimationFrame(render);
-          else if (!entry.isIntersecting && frame) { cancelAnimationFrame(frame); frame = 0; }
+          if (entry.isIntersecting) startAnimation();
+          else stopAnimation();
         }, { threshold: 0.01 });
         observer.observe(host);
         onResize = () => {
@@ -79,12 +93,14 @@ export default function AmbientField() {
           renderer.render(scene, camera);
         };
         onVisibility = () => {
-          if (document.visibilityState === "hidden" && frame) { cancelAnimationFrame(frame); frame = 0; }
-          else if (document.visibilityState === "visible" && !frame && host.getBoundingClientRect().bottom > 0) frame = requestAnimationFrame(render);
+          if (document.visibilityState === "hidden") stopAnimation();
+          else startAnimation();
         };
+        const onMotionChange = () => motionEnabled() ? startAnimation() : stopAnimation();
         window.addEventListener("resize", onResize, { passive: true });
         document.addEventListener("visibilitychange", onVisibility);
-        cleanupThree = () => { observer?.disconnect(); window.removeEventListener("resize", onResize!); document.removeEventListener("visibilitychange", onVisibility!); plane.geometry.dispose(); material.dispose(); renderer?.dispose(); renderer?.domElement.remove(); };
+        document.addEventListener("portfolio:motionchange", onMotionChange);
+        cleanupThree = () => { observer?.disconnect(); window.removeEventListener("resize", onResize!); document.removeEventListener("visibilitychange", onVisibility!); document.removeEventListener("portfolio:motionchange", onMotionChange); plane.geometry.dispose(); material.dispose(); renderer?.dispose(); renderer?.domElement.remove(); };
       } catch { host.classList.add("webgl-unavailable"); }
     }).catch(() => host.classList.add("webgl-unavailable"));
 

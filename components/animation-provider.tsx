@@ -11,6 +11,7 @@ export default function AnimationProvider() {
     let gsapModule: typeof import("gsap") | undefined;
     let scrollTriggerModule: typeof import("gsap/ScrollTrigger") | undefined;
     let ticker: ((time: number) => void) | undefined;
+    let syncMotionPreference: (() => void) | undefined;
 
     Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]).then(([lenisPackage, gsapPackage, scrollTriggerPackage]) => {
       if (disposed) return;
@@ -26,6 +27,14 @@ export default function AnimationProvider() {
         anchors: true,
         respectReducedMotion: true,
       });
+      syncMotionPreference = () => {
+        const enabled = document.documentElement.dataset.motion !== "off";
+        if (enabled) lenis?.start();
+        else lenis?.stop();
+        gsap.globalTimeline.paused(!enabled);
+      };
+      document.addEventListener("portfolio:motionchange", syncMotionPreference);
+      syncMotionPreference();
       lenis.on("scroll", ScrollTrigger.update);
       ticker = (time: number) => lenis?.raf(time * 1000);
       gsap.ticker.add(ticker);
@@ -35,6 +44,7 @@ export default function AnimationProvider() {
     return () => {
       disposed = true;
       lenis?.destroy();
+      if (syncMotionPreference) document.removeEventListener("portfolio:motionchange", syncMotionPreference);
       if (ticker) gsapModule?.gsap.ticker.remove(ticker);
       scrollTriggerModule?.ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
