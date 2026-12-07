@@ -484,6 +484,9 @@ body::before { opacity: .075; }
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation-play-state: paused !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 [data-motion="off"] [data-reveal] { opacity: 1 !important; transform: none !important; }
 
+/* Give every clickable control the same crisp press response. */
+a:active, button:active { transform: scale(.975); filter: brightness(.92); }
+
 @media (max-width: 760px) {
   .motion-toggle { padding: 7px 8px; gap: 5px; font-size: .39rem; }
   .motion-toggle-label { display: none; }
